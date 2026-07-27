@@ -1,0 +1,294 @@
+@import url('https://fonts.googleapis.com/css2?family=Rye&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600&display=swap');
+
+:root {
+  --color-wood-dark: #3e2723;
+  --color-wood-light: #5d4037;
+  --color-sand: #d7ccc8;
+  --color-parchment: #efebe9;
+  --color-red: #8e0000;
+  --color-blue: #1e3a8a;
+  
+  --font-western: 'Rye', cursive;
+  --font-elegant: 'Playfair Display', serif;
+  --font-ui: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-ui);
+  background-color: var(--color-wood-dark);
+  background-image: url('/assets/table_bg.jpg');
+  background-size: cover;
+  background-position: center;
+  color: var(--color-parchment);
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-western);
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+}
+
+/* Glassmorphism panel for UI overlays like Lobby */
+.glass-panel {
+  background: rgba(62, 39, 35, 0.85);
+  backdrop-filter: blur(10px);
+  border: 2px solid var(--color-wood-light);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+  max-width: 500px;
+  width: 100%;
+  margin: auto;
+  text-align: center;
+}
+
+.western-input {
+  width: 100%;
+  padding: 12px 20px;
+  margin: 15px 0;
+  font-family: var(--font-elegant);
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--color-wood-dark);
+  background-color: var(--color-parchment);
+  border: 2px solid var(--color-wood-light);
+  border-radius: 4px;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+  outline: none;
+}
+
+.western-btn {
+  font-family: var(--font-western);
+  font-size: 1.5rem;
+  background-color: var(--color-wood-light);
+  color: var(--color-parchment);
+  border: 2px solid #8d6e63;
+  padding: 10px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.western-btn:hover {
+  background-color: #4e342e;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.6);
+}
+
+.western-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.western-btn:disabled {
+  background-color: #555;
+  color: #888;
+  border-color: #444;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Lobby Players List */
+.player-list {
+  list-style: none;
+  margin-top: 20px;
+  text-align: left;
+}
+
+.player-list li {
+  font-family: var(--font-elegant);
+  font-size: 1.3rem;
+  padding: 8px;
+  border-bottom: 1px dashed var(--color-wood-light);
+  display: flex;
+  align-items: center;
+}
+
+.player-list li::before {
+  content: '🐴';
+  margin-right: 10px;
+}
+
+/* --- Table & Game UI --- */
+.game-table {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Player Hand area */
+.player-hand-container {
+  min-height: 220px;
+  padding-top: 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 20px;
+}
+
+.hand-cards {
+  display: flex;
+  gap: -30px;
+  justify-content: center;
+}
+
+.hand-cards > * {
+  margin-left: -40px; /* Overlap cards */
+  transition: transform 0.3s ease;
+}
+.hand-cards > *:first-child {
+  margin-left: 0;
+}
+
+.hand-cards > *:hover {
+  transform: translateY(-30px) scale(1.1);
+  z-index: 10;
+}
+
+/* The Card */
+.playing-card {
+  width: 140px;
+  height: 200px;
+  background-color: var(--color-parchment);
+  border-radius: 10px;
+  border: 4px solid #fff;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  color: var(--color-wood-dark);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.playing-card.type-Modrá {
+  border-color: var(--color-blue);
+  background-color: #e0e7ff;
+}
+
+.playing-card.type-Hnědá {
+  border-color: #8d6e63;
+}
+
+.card-header {
+  font-family: var(--font-western);
+  font-size: 1.1rem;
+  padding: 8px 4px 4px 4px;
+  text-align: center;
+  line-height: 1.1;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.card-body {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-elegant);
+}
+
+.card-suit-value {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.card-range {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  font-size: 1.2rem;
+}
+
+/* Opponent Avatars */
+.opponents-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80%;
+  height: 70%;
+  transform: translate(-50%, -50%);
+}
+
+.opponent {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: transparent;
+  padding: 10px;
+  border-radius: 8px;
+  transform: translate(-50%, -50%);
+}
+
+.opponent-name {
+  font-family: var(--font-western);
+  color: #fff;
+  margin-bottom: 5px;
+}
+
+.opponent-role {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  background: var(--color-red);
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-bottom: 5px;
+}
+
+.health-bar {
+  display: flex;
+  gap: 2px;
+}
+
+.bullet {
+  width: 10px;
+  height: 20px;
+  background-color: #ffca28;
+  border-radius: 10px 10px 2px 2px;
+  border: 1px solid #c97a00;
+}
+.bullet.empty {
+  background-color: #333;
+  border-color: #111;
+}
+
+/* Status Bar */
+.status-bar {
+  background: rgba(0,0,0,0.8);
+  color: white;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--color-wood-light);
+}
+
+.status-phase {
+  font-family: var(--font-western);
+  color: #ffca28;
+  font-size: 1.2rem;
+}
