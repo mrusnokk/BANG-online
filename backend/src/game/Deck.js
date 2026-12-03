@@ -34,7 +34,22 @@ class Deck {
   }
 
   discard(card) {
-    this.discardPile.push(card);
+    if (card) {
+      this.discardPile.push(card);
+    }
+  }
+
+  // Vrátí kartu na vršek dobíracího balíčku (pro Kit Carlsona)
+  putOnTop(card) {
+    if (card) {
+      this.cards.push(card);
+    }
+  }
+
+  // Vezme vrchní kartu z odhazovacího balíčku (pro Pedra Ramireze)
+  popDiscard() {
+    if (this.discardPile.length === 0) return null;
+    return this.discardPile.pop();
   }
 }
 

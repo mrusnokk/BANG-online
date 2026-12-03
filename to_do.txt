@@ -1,0 +1,5 @@
+animace vytahnuti karty a oznameni o tom zda vyslo tahani na dynamit a vezeni 
+modre vylozene karty at jdou spalit 
+doresit postavy a jejich vlastnosti at realne ve hre fungujou napriklad lizani karet z ruky jineho hrace
+dodelat animace 
+dodelat vzhled karet
